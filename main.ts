@@ -8,11 +8,12 @@
 //
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { closeSync, copyFileSync, fstatSync, openSync, readSync } from 'node:fs';
+import { closeSync, copyFileSync, fstatSync, mkdirSync, openSync, readSync } from 'node:fs';
 import { join } from 'node:path';
 
 const picture = new URL('./entry.png', import.meta.url);
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+mkdirSync(outDir, { recursive: true });
 copyFileSync(picture, join(outDir, 'entry.png'));
 
 for (const line of pictureRefusals(picture, { maxBytes: 1048576, maxWidth: 1024, maxHeight: 1024 })) {
